@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas React Router &amp; API - WEB PAW TGR</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .section-penjelasan { margin-bottom: 30px; }
+        .section-penjelasan p, .section-penjelasan li { margin-bottom: 8px; }
+        .section-penjelasan ul { padding-left: 22px; }
+        .section-penjelasan code { background: #f1f3f5; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+        .section-penjelasan pre { background: #f4f6f7; border-left: 5px solid #3498db; padding: 12px 15px; border-radius: 4px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+        .btn-buka { display: inline-block; background: #3498db; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; margin: 10px 0; }
+        .btn-buka:hover { background: #2980b9; }
+        .tabel-wrap { overflow-x: auto; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="container-navbar">
+        <nav>
+            <ul class="ul-navbar">
+                <li class="li-navbar"><a class="a-navbar" href="index.html">HOME</a></li>
+                <li class="li-navbar"><a class="a-navbar" href="index.html#tugas">Tugas</a></li>
+                <li class="li-navbar"><a class="a-navbar" href="katalog/">Katalog Produk</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container-content">
+        <h1>Tugas React Router &amp; API: Katalog Produk</h1>
+
+        <section class="section-penjelasan">
+            <h2>Aplikasi</h2>
+            <p><strong>Nama:</strong> Tegar Raditya Islamifasha &nbsp;|&nbsp; <strong>NIM:</strong> 1247050076</p>
+            <p>Katalog produk interaktif yang mengambil data dari public API <strong>DummyJSON</strong> (<code>dummyjson.com</code>). Fitur yang tersedia:</p>
+            <ul>
+                <li>mencari, memfilter, mengurutkan, dan membagi produk ke beberapa halaman</li>
+                <li>melihat detail produk berdasarkan ID di URL</li>
+                <li>menyimpan produk favorit</li>
+                <li>menulis catatan untuk setiap produk lewat form dengan validasi</li>
+            </ul>
+            <a class="btn-buka" href="katalog/">Buka Katalog Produk →</a>
+            <p>Source code: <a href="https://github.com/Tegarradty/katalog-react-app" target="_blank">github.com/Tegarradty/katalog-react-app</a></p>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>1. Routing (React Router)</h2>
+            <div class="tabel-wrap">
+            <table>
+                <thead><tr><th>Route</th><th>Halaman</th></tr></thead>
+                <tbody>
+                    <tr><td><code>/</code></td><td>Beranda: kategori dan produk rating tertinggi</td></tr>
+                    <tr><td><code>/produk</code></td><td>Daftar produk dengan search, filter, sorting, dan pagination</td></tr>
+                    <tr><td><code>/produk/:id</code></td><td>Detail produk (<em>dynamic route</em>), contohnya <code>/produk/1</code></td></tr>
+                    <tr><td><code>/favorit</code></td><td>Produk favorit</td></tr>
+                    <tr><td><code>/tentang</code></td><td>Identitas dan teknologi</td></tr>
+                    <tr><td><code>*</code></td><td>Halaman 404</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p>Semua halaman adalah <strong>nested route</strong> di dalam route utama <code>MainLayout</code>. Layout ini berisi Navbar, Footer, dan <code>&lt;Outlet /&gt;</code> sebagai tempat halaman anak ditampilkan. Halaman detail juga bersarang di dalam route <code>produk</code>.</p>
+            <p>Perpindahan menu memakai <code>&lt;NavLink&gt;</code> dan <code>&lt;Link&gt;</code>, sehingga hanya isi halaman yang berganti tanpa reload penuh (<em>client-side routing</em>). Aplikasi memakai <code>HashRouter</code> karena GitHub Pages adalah hosting statis. Dengan begitu, alamat seperti <code>katalog/#/produk/5</code> tetap bisa dibuka langsung atau di-refresh.</p>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>2. State Management</h2>
+            <ul>
+                <li><strong>Local state</strong> (<code>useState</code>): buka/tutup menu di HP (Navbar), gambar yang sedang dipilih, dan tampil/sembunyi ulasan di halaman detail.</li>
+                <li><strong>Global state</strong> (Context API): <code>AppContext</code> menyimpan favorit dan catatan, yang dipakai oleh Navbar, kartu produk, halaman detail, dan halaman favorit. <code>ProductsContext</code> membagikan data produk dari API ke beranda dan halaman produk.</li>
+                <li><strong>Server state</strong>: custom hook <code>useFetch</code> mengelola data hasil API beserta status <code>loading</code>, <code>error</code>, dan fungsi <code>reload</code>.</li>
+                <li><strong>URL state</strong>: kata kunci, kategori, status stok, urutan, dan nomor halaman disimpan di URL (<code>?q=…&amp;kategori=…&amp;urut=…&amp;hal=2</code>) dengan <code>useSearchParams</code>. Karena itu hasil pencarian bisa dibagikan atau di-refresh tanpa hilang.</li>
+                <li><strong>Form state</strong>: form catatan memakai <em>controlled components</em>, artinya nilai input disimpan di state, ditambah state <code>error</code> untuk pesan validasi.</li>
+            </ul>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>3. Data Fetching &amp; API</h2>
+            <p>Semua pemanggilan API ada di <code>src/services/productService.js</code> dan memakai <code>fetch</code>:</p>
+            <ul>
+                <li><code>getProducts()</code> → <code>GET /products?limit=0</code> untuk mengambil seluruh produk.</li>
+                <li><code>getProductById(id)</code> → <code>GET /products/:id</code> untuk halaman detail.</li>
+            </ul>
+            <p>Saat data sedang diambil, muncul <strong>spinner loading</strong>. Jika gagal (misalnya koneksi putus atau ID tidak ada), muncul <strong>pesan error</strong> dengan tombol "Coba lagi". Jika data kosong (hasil pencarian tidak ada atau belum ada favorit), muncul <strong>empty state</strong>.</p>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>4. Custom Hooks</h2>
+            <ul>
+                <li><code>useFetch(fetcher, key)</code>: menjalankan fungsi dari services, mengembalikan <code>{ data, loading, error, reload }</code>, dan membatalkan request lama dengan <code>AbortController</code>.</li>
+                <li><code>useProductQuery(produk)</code>: membaca parameter URL lalu menjalankan search → filter → sort → pagination.</li>
+                <li><code>useLocalStorage(key, awal)</code>: bekerja seperti <code>useState</code>, tetapi tersimpan di localStorage.</li>
+                <li><code>useDebounce(nilai, jeda)</code>: menunda pencarian sampai pengguna berhenti mengetik.</li>
+            </ul>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>5. Struktur Folder</h2>
+<pre>src/
+├── components/  Button, Navbar, Footer, ProductCard, ProductGrid, SearchBar,
+│                SelectInput, Pagination, RatingStars, NoteForm,
+│                StatusMessage (Loading, ErrorMessage, EmptyState)
+├── pages/       MainLayout, HomePage, ProductsPage, ProductDetailPage,
+│                FavoritPage, AboutPage, NotFoundPage
+├── hooks/       useFetch, useProductQuery, useLocalStorage, useDebounce
+├── services/    productService.js
+├── context/     AppContext, ProductsContext
+└── utils/       format harga, tanggal, kategori</pre>
+            <p><strong>Separation of concerns</strong>:</p>
+            <ul>
+                <li>tampilan ada di <code>components</code> dan <code>pages</code></li>
+                <li>logika aplikasi ada di <code>hooks</code> dan <code>context</code></li>
+                <li>akses API hanya ada di <code>services</code></li>
+            </ul>
+            <p>Komponen reusable seperti <code>Button</code>, <code>ProductCard</code>, <code>SelectInput</code>, <code>Pagination</code>, dan <code>StatusMessage</code> dipakai di beberapa halaman.</p>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>6. Form &amp; Validasi</h2>
+            <p>Form "Catatan Saya" di halaman detail memvalidasi tiga hal:</p>
+            <ul>
+                <li>nama minimal 3 karakter</li>
+                <li>rating wajib dipilih</li>
+                <li>isi catatan 10–200 karakter</li>
+            </ul>
+            <p>Jika ada yang tidak valid, kolom diberi garis merah dan pesan error tampil di bawahnya. Catatan yang valid disimpan secara lokal melalui Context dan localStorage, karena API tidak mendukung penyimpanan data.</p>
+        </section>
+    </main>
+
+    <footer class="container-footer">
+        <p class="h1-footer">Website ini dibuat sepenuh hati &copy; 2026</p>
+    </footer>
+</div>
+</body>
+</html>
