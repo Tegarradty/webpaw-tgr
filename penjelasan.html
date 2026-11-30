@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjelasan Tugas Pertemuan 6 - WEB PAW TGR</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .section-penjelasan { margin-bottom: 30px; }
+        .section-penjelasan p, .section-penjelasan li { margin-bottom: 8px; }
+        .section-penjelasan ul, .section-penjelasan ol { padding-left: 22px; }
+        .section-penjelasan code { background: #f1f3f5; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+        .btn-buka { display: inline-block; background: #3498db; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; margin: 10px 0; }
+        .btn-buka:hover { background: #2980b9; }
+        .tabel-wrap { overflow-x: auto; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="container-navbar">
+        <nav>
+            <ul class="ul-navbar">
+                <li class="li-navbar"><a class="a-navbar" href="index.html">HOME</a></li>
+                <li class="li-navbar"><a class="a-navbar" href="tugas/">Aplikasi Tugas</a></li>
+                <li class="li-navbar"><a class="a-navbar" href="penjelasan.html">Penjelasan</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container-content">
+        <h1>Tugas Pertemuan 6: Aplikasi Daftar Tugas Kuliah</h1>
+
+        <section class="section-penjelasan">
+            <h2>Aplikasi</h2>
+            <p>Aplikasi web untuk mengelola daftar tugas kuliah: menampilkan, menambah, mengedit, menghapus tugas, serta menandai status <strong>Belum Selesai / Selesai</strong>. Dibuat dengan TypeScript dan Vite, tampilannya responsif untuk desktop maupun HP.</p>
+            <a class="btn-buka" href="tugas/">Buka Aplikasi →</a>
+            <p>Source code: <a href="https://github.com/Tegarradty/tugas-kuliah-app" target="_blank">github.com/Tegarradty/tugas-kuliah-app</a></p>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>1. Git dan GitHub</h2>
+            <p>Git adalah <em>version control system</em> untuk mencatat riwayat perubahan kode, sedangkan GitHub adalah tempat menyimpan repository Git secara online. Yang saya lakukan di proyek ini:</p>
+            <ul>
+                <li><strong>Commit</strong>: menyimpan perubahan bertahap (setup Vite, tipe data, fitur CRUD, tampilan, env, dokumentasi).</li>
+                <li><strong>Branch</strong>: membuat branch <code>fitur-judul</code>, <code>fitur-tampilan</code>, dan <code>update-readme</code> supaya fitur dikerjakan terpisah dari <code>main</code>.</li>
+                <li><strong>Merge</strong>: menggabungkan branch fitur ke <code>main</code>.</li>
+                <li><strong>Merge conflict</strong>: terjadi saat dua branch mengubah baris yang sama. Saya selesaikan dengan memilih isi yang benar, menghapus penanda <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> <code>=======</code> <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, lalu commit.</li>
+                <li><strong>Push &amp; pull</strong>: <code>git push</code> mengirim commit ke GitHub, <code>git pull</code> mengambil perubahan dari GitHub (misalnya setelah Pull Request di-merge).</li>
+                <li><strong>Pull Request</strong>: mengajukan penggabungan branch di GitHub agar perubahan bisa ditinjau sebelum masuk ke <code>main</code>.</li>
+                <li><strong>.gitignore</strong>: mencegah <code>node_modules/</code>, <code>dist/</code>, dan <code>.env</code> ikut terunggah.</li>
+            </ul>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>2. npm</h2>
+            <p>npm (Node Package Manager) dipakai untuk memasang dan mengelola package. Semua informasi proyek ada di <code>package.json</code>.</p>
+            <ul>
+                <li><strong>npm scripts</strong>: <code>npm run dev</code> (server development), <code>npm run build</code> (cek tipe + build produksi), <code>npm run preview</code> (mencoba hasil build).</li>
+                <li><strong>dependencies</strong>: package yang dibutuhkan saat aplikasi berjalan. Aplikasi ini tidak membutuhkannya.</li>
+                <li><strong>devDependencies</strong>: package yang hanya dibutuhkan saat development/build, yaitu <code>typescript</code> dan <code>vite</code>.</li>
+                <li><strong>Semantic versioning</strong> <code>MAJOR.MINOR.PATCH</code>: MAJOR untuk perubahan yang tidak kompatibel, MINOR untuk fitur baru, PATCH untuk perbaikan bug. Tanda <code>^8.4.0</code> mengizinkan update ke 8.x.x, sedangkan <code>~7.0.2</code> hanya mengizinkan 7.0.x.</li>
+            </ul>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>3. TypeScript</h2>
+            <p>TypeScript adalah JavaScript yang ditambah tipe data, sehingga kesalahan bisa ditemukan sebelum program dijalankan. Contoh yang dipakai:</p>
+            <div class="tabel-wrap">
+            <table>
+                <thead><tr><th>Konsep</th><th>Contoh di kode</th></tr></thead>
+                <tbody>
+                    <tr><td>Primitive types</td><td><code>judul: string</code>, <code>id: number</code>, <code>selesai: boolean</code></td></tr>
+                    <tr><td>Array</td><td><code>daftarMataKuliah: string[]</code>, <code>Tugas[]</code></td></tr>
+                    <tr><td>Interface</td><td><code>interface Tugas { ... }</code>, <code>interface AppConfig</code></td></tr>
+                    <tr><td>Type alias &amp; union</td><td><code>type StatusTugas = 'Belum Selesai' | 'Selesai'</code></td></tr>
+                    <tr><td>Generics</td><td><code>simpanData&lt;T&gt;()</code>, <code>ambilData&lt;T&gt;()</code>, <code>class Koleksi&lt;T&gt;</code></td></tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>4. Vite serta peran Compiler, Transpiler, dan Bundler</h2>
+            <p>Vite adalah <em>build tool</em> untuk membuat proyek, menjalankan server development yang cepat (dengan hot reload), dan membangun versi produksi.</p>
+            <ul>
+                <li><strong>Compiler (tsc)</strong>: <code>tsc</code> memeriksa tipe data seluruh kode TypeScript. Jika ada kesalahan tipe, build dihentikan.</li>
+                <li><strong>Transpiler</strong>: mengubah kode TypeScript menjadi JavaScript biasa yang dimengerti browser dengan membuang anotasi tipenya. Di Vite proses ini dilakukan secara cepat oleh esbuild/Oxc.</li>
+                <li><strong>Bundler</strong>: menggabungkan banyak file (<code>main.ts</code>, <code>types.ts</code>, <code>storage.ts</code>, CSS) menjadi sedikit file yang sudah di-minify di folder <code>dist/</code>. Vite memakai Rollup/Rolldown untuk ini.</li>
+            </ul>
+            <p>Alurnya: <code>npm run build</code> → <code>tsc</code> cek tipe → Vite transpile + bundle → folder <code>dist/</code> → diunggah ke website ini di folder <code>/tugas</code>.</p>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>5. Environment Variables</h2>
+            <ul>
+                <li>File <code>.env</code> menyimpan konfigurasi seperti <code>VITE_APP_NAME</code> dan <code>VITE_APP_VERSION</code>, yang tampil di header aplikasi.</li>
+                <li>File <code>.env.example</code> berisi contoh nama variabel tanpa nilai asli dan ikut di-push ke GitHub sebagai panduan.</li>
+                <li><code>.env</code> dimasukkan ke <code>.gitignore</code>, sehingga tidak ikut terunggah ke GitHub.</li>
+                <li>Vite hanya meneruskan variabel berawalan <code>VITE_</code> ke browser. Data rahasia seperti password atau API key ditulis tanpa awalan itu, sehingga tidak pernah masuk ke hasil build atau tampil di website.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="container-footer">
+        <p class="h1-footer">Website ini dibuat sepenuh hati &copy; 2026</p>
+    </footer>
+</div>
+</body>
+</html>
