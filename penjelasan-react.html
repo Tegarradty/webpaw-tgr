@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas React - WEB PAW TGR</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .section-penjelasan { margin-bottom: 30px; }
+        .section-penjelasan p, .section-penjelasan li { margin-bottom: 8px; }
+        .section-penjelasan ul { padding-left: 22px; }
+        .section-penjelasan code { background: #f1f3f5; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+        .btn-buka { display: inline-block; background: #3498db; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; margin: 10px 0; }
+        .btn-buka:hover { background: #2980b9; }
+        .tabel-wrap { overflow-x: auto; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="container-navbar">
+        <nav>
+            <ul class="ul-navbar">
+                <li class="li-navbar"><a class="a-navbar" href="index.html">HOME</a></li>
+                <li class="li-navbar"><a class="a-navbar" href="tugas/">Aplikasi Tugas</a></li>
+                <li class="li-navbar"><a class="a-navbar" href="penjelasan.html">Penjelasan</a></li>
+                <li class="li-navbar"><a class="a-navbar" href="react/">Aplikasi React</a></li>
+                <li class="li-navbar"><a class="a-navbar" href="penjelasan-react.html">Tentang React</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container-content">
+        <h1>Tugas React: Daftar Kegiatan Mahasiswa</h1>
+
+        <section class="section-penjelasan">
+            <h2>Aplikasi</h2>
+            <p><strong>Nama:</strong> Tegar Raditya Islamifasha &nbsp;|&nbsp; <strong>NIM:</strong> 1247050076</p>
+            <p>Aplikasi web untuk mencatat kegiatan mahasiswa. Dibuat dengan <strong>React + Vite</strong> menggunakan konsep <em>Component-Based UI Development</em>. Fitur yang tersedia: menambah kegiatan, menghapus kegiatan, mengubah status Belum/Selesai, mencari dan memfilter kegiatan, serta menampilkan atau menyembunyikan info profil dan detail kegiatan.</p>
+            <a class="btn-buka" href="react/">Buka Aplikasi React →</a>
+            <p>Source code: <a href="https://github.com/Tegarradty/kegiatan-react-app" target="_blank">github.com/Tegarradty/kegiatan-react-app</a></p>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>Komponen React yang Dibuat</h2>
+            <p>Tampilan dipecah menjadi 9 komponen, masing-masing di file terpisah dalam folder <code>src/components/</code>:</p>
+            <div class="tabel-wrap">
+            <table>
+                <thead><tr><th>Komponen</th><th>Fungsi</th><th>Props</th></tr></thead>
+                <tbody>
+                    <tr><td>Navbar</td><td>Menu navigasi</td><td><code>menu</code></td></tr>
+                    <tr><td>ProfilCard</td><td>Menampilkan nama, NIM, dan info mahasiswa</td><td><code>nama, nim, prodi, kampus</code></td></tr>
+                    <tr><td>StatCard</td><td>Kartu statistik (reusable, dipakai 3 kali)</td><td><code>label, nilai, warna</code></td></tr>
+                    <tr><td>KegiatanForm</td><td>Form tambah kegiatan</td><td><code>kategoriList, onTambah</code></td></tr>
+                    <tr><td>FilterBar</td><td>Kolom cari dan tombol filter</td><td><code>keyword, onKeywordChange, filterAktif, onFilterChange</code></td></tr>
+                    <tr><td>KegiatanList</td><td>Menampilkan daftar kegiatan</td><td><code>daftar, onToggle, onHapus</code></td></tr>
+                    <tr><td>KegiatanItem</td><td>Satu kegiatan + tombol Detail/Hapus</td><td><code>kegiatan, onToggle, onHapus</code></td></tr>
+                    <tr><td>Button</td><td>Tombol reusable (primary, ghost, danger, chip)</td><td><code>children, onClick, variant, active</code></td></tr>
+                    <tr><td>Footer</td><td>Bagian bawah halaman</td><td><code>nama, nim</code></td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p>Komponen <strong>Button</strong> dan <strong>StatCard</strong> adalah komponen <em>reusable</em>: satu komponen dipakai berkali-kali dengan props berbeda.</p>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>Props</h2>
+            <p>Props dipakai untuk mengirim data dari komponen induk (parent) ke komponen anak (child). Contohnya, <code>App</code> mengirim nama dan NIM ke <code>ProfilCard</code>, lalu mengirim array kegiatan ke <code>KegiatanList</code>. <code>KegiatanList</code> kemudian meneruskan setiap kegiatan ke <code>KegiatanItem</code>. Fungsi seperti <code>onHapus</code> dan <code>onToggle</code> juga dikirim lewat props, sehingga tombol di komponen anak bisa mengubah data milik parent.</p>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>State (useState)</h2>
+            <ul>
+                <li><code>App</code>: <code>daftarKegiatan</code> (data utama), <code>keyword</code> (kata pencarian), dan <code>filterAktif</code> (filter yang dipilih).</li>
+                <li><code>KegiatanForm</code>: <code>form</code> (isi input) dan <code>pesan</code> (pesan error validasi).</li>
+                <li><code>ProfilCard</code> dan <code>KegiatanItem</code>: state boolean untuk menampilkan/menyembunyikan detail.</li>
+            </ul>
+            <p>Setiap kali state berubah lewat <code>setState</code>, React menampilkan ulang bagian yang berubah secara otomatis. Data juga disimpan di <code>localStorage</code> agar tidak hilang saat halaman di-refresh.</p>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>Event Handling</h2>
+            <ul>
+                <li><code>onSubmit</code> pada form untuk menambah kegiatan.</li>
+                <li><code>onChange</code> pada input, select, dan kolom pencarian untuk memperbarui state.</li>
+                <li><code>onChange</code> pada checkbox untuk mengubah status Belum/Selesai.</li>
+                <li><code>onClick</code> pada tombol Hapus, Detail, filter, dan Tampilkan/Sembunyikan Info.</li>
+            </ul>
+        </section>
+
+        <section class="section-penjelasan">
+            <h2>Conditional &amp; List Rendering</h2>
+            <ul>
+                <li><strong>Conditional rendering</strong>: detail profil dan detail kegiatan hanya muncul saat dibuka (<code>{tampilDetail &amp;&amp; ...}</code>), pesan error muncul saat form belum lengkap, dan tulisan "Tidak ada kegiatan yang cocok" muncul saat hasil pencarian kosong.</li>
+                <li><strong>List rendering</strong>: daftar kegiatan, tombol filter, menu navbar, dan pilihan kategori ditampilkan dengan <code>map()</code> dan atribut <code>key</code> yang unik.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="container-footer">
+        <p class="h1-footer">Website ini dibuat sepenuh hati &copy; 2026</p>
+    </footer>
+</div>
+</body>
+</html>
